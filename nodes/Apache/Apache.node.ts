@@ -19,32 +19,32 @@ import { dagWarningDescription } from './resources/dag-warning';
 import { datasetDescription } from './resources/dataset';
 
 export class Apache implements INodeType {
-	description: INodeTypeDescription = {
-		displayName: 'Apache',
-		name: 'N8nDevApache',
-		icon: { light: 'file:./apache.svg', dark: 'file:./apache.dark.svg' },
-		group: ['input'],
-		version: 1,
-		subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
-		description: 'Overview',
-		defaults: { name: 'Apache' },
-		usableAsTool: true,
-		inputs: [NodeConnectionTypes.Main],
-		outputs: [NodeConnectionTypes.Main],
-		credentials: [
-			{
-				name: 'N8nDevApacheApi',
-				required: true,
-			},
-		],
-		requestDefaults: {
-			baseURL: '={{\$credentials.url}}',
-			headers: {
-				Accept: 'application/json',
-				'Content-Type': 'application/json',
-			},
-		},
-		properties: [
+        description: INodeTypeDescription = {
+                displayName: 'Apache',
+                name: 'N8nDevApache',
+                icon: { light: 'file:./apache.svg', dark: 'file:./apache.dark.svg' },
+                group: ['input'],
+                version: 1,
+                subtitle: '={{\$parameter["operation"] + ": " + \$parameter["resource"]}}',
+                description: 'Overview',
+                defaults: { name: 'Apache' },
+                usableAsTool: true,
+                inputs: [NodeConnectionTypes.Main],
+                outputs: [NodeConnectionTypes.Main],
+                credentials: [
+                        {
+                                name: 'N8nDevApacheApi',
+                                required: true,
+                        },
+                ],
+                requestDefaults: {
+                        baseURL: '={{\$credentials.url}}',
+                        headers: {
+                                Accept: 'application/json',
+                                'Content-Type': 'application/json',
+                        },
+                },
+                properties: [
 		{
 			"displayName": "Resource",
 			"name": "resource",
@@ -162,6 +162,6 @@ export class Apache implements INodeType {
 		...userDescription,
 		...dagWarningDescription,
 		...datasetDescription
-		],
-	};
+                ],
+        };
 }
